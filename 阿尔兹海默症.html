@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>被遗忘的千万记忆 — 中国阿尔茨海默病数据全景报告（2016—2026）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-page: #f7f3ec;
+            --bg-section: #faf8f4;
+            --bg-card: #ffffff;
+            --accent-gold: #b8860b;
+            --accent-warm: #d4943a;
+            --accent-rose: #c0504d;
+            --accent-blue: #4a7fb5;
+            --accent-teal: #3a9e7e;
+            --accent-purple: #7b68ae;
+            --text-primary: #2c2825;
+            --text-muted: #7a7265;
+            --text-dim: #a89e90;
+            --border: #e6ddd0;
+            --border-light: #f0ebe3;
+            --shadow-soft: 0 2px 16px rgba(44,40,37,0.06);
+            --shadow-hover: 0 6px 28px rgba(44,40,37,0.1);
+            --gradient-warm: linear-gradient(135deg, #b8860b 0%, #d4943a 100%);
+            --gradient-hero: linear-gradient(160deg, #faf8f4 0%, #f0e6d2 40%, #faf8f4 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.9;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+            background:
+                radial-gradient(ellipse at 25% 55%, rgba(184,134,11,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 35%, rgba(192,80,77,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(74,127,181,0.04) 0%, transparent 40%),
+                var(--gradient-hero);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: linear-gradient(to top, var(--bg-page), transparent);
+        }
+        .hero-bg-numbers {
+            position: absolute; inset: 0; overflow: hidden; z-index: 0;
+        }
+        .hero-bg-numbers span {
+            position: absolute;
+            font-size: 8vw;
+            font-weight: 700;
+            color: rgba(184,134,11,0.04);
+            user-select: none;
+            animation: floatSlow 20s ease-in-out infinite;
+        }
+        .hero-bg-numbers span:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .hero-bg-numbers span:nth-child(2) { top: 30%; right: 10%; animation-delay: -5s; }
+        .hero-bg-numbers span:nth-child(3) { bottom: 20%; left: 15%; animation-delay: -10s; }
+        .hero-bg-numbers span:nth-child(4) { bottom: 40%; right: 20%; animation-delay: -15s; }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(2deg); }
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; }
+        .hero-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.35em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.3s forwards;
+        }
+        .hero h1 {
+            font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+            font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.5s forwards;
+        }
+        .hero h1 em {
+            font-style: normal;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.7s forwards;
+        }
+        .hero-stat-strip {
+            display: flex;
+            gap: 3.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.9s forwards;
+        }
+        .hero-stat { text-align: center; position: relative; }
+        .hero-stat:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -1.75rem; top: 50%;
+            transform: translateY(-50%);
+            width: 1px; height: 36px;
+            background: var(--border);
+        }
+        .hero-stat .num {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            display: block;
+            font-family: 'ZCOOL XiaoWei', serif;
+            line-height: 1.2;
+        }
+        .hero-stat .label {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            letter-spacing: 0.08em;
+            margin-top: 0.2rem;
+        }
+        .scroll-hint {
+            position: absolute;
+            bottom: 2.5rem; left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 1.2s forwards;
+        }
+        .scroll-hint span { font-size: 0.72rem; color: var(--text-dim); letter-spacing: 0.15em; }
+        .scroll-hint::after {
+            content: '';
+            display: block;
+            width: 1px; height: 32px;
+            background: var(--accent-gold);
+            margin: 0.5rem auto 0;
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 0.8; transform: scaleY(1.3); }
+        }
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(247,243,236,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .top-bar.show { opacity: 1; transform: translateY(0); }
+        .top-bar .logo {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            letter-spacing: 0.1em;
+        }
+        .top-bar .nav-links { display: flex; gap: 1.2rem; list-style: none; flex-wrap: wrap; }
+        .top-bar .nav-links a {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            transition: color 0.2s;
+        }
+        .top-bar .nav-links a:hover { color: var(--accent-gold); }
+        /* ========== SECTIONS ========== */
+        .section { max-width: 1080px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-divider { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+        .section-divider hr {
+            border: none; height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--border) 20%, var(--border) 80%, transparent 100%);
+        }
+        .section-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.35em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .section h2 {
+            font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+            font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+            font-weight: 400;
+            margin-bottom: 0.6rem;
+            line-height: 1.4;
+        }
+        .section h2 em { font-style: normal; color: var(--accent-rose); }
+        .section-lead {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin-bottom: 3rem;
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 1.2rem;
+            line-height: 1.8;
+        }
+        /* ========== CHARTS ========== */
+        .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2.5rem 0; }
+        @media (max-width: 768px) { .chart-grid { grid-template-columns: 1fr; } }
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.8rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+        }
+        .chart-card:hover { box-shadow: var(--shadow-hover); }
+        .chart-card.visible { opacity: 1; transform: translateY(0); }
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-warm);
+        }
+        .chart-card.wide { grid-column: 1 / -1; }
+        .chart-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+        .chart-card .chart-subtitle { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 1.5rem; }
+        .chart-wrapper { position: relative; width: 100%; max-height: 360px; }
+        /* ========== STATS ========== */
+        .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 2.5rem 0; }
+        @media (max-width: 768px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+        .stat-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.6rem 1.2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+        }
+        .stat-block:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+        .stat-block.visible { opacity: 1; transform: translateY(0); }
+        .stat-block::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 20%; right: 20%;
+            height: 3px;
+            border-radius: 3px 3px 0 0;
+        }
+        .stat-block .stat-num {
+            font-size: 2.1rem;
+            font-weight: 700;
+            font-family: 'ZCOOL XiaoWei', serif;
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+        .stat-block .stat-unit { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+        .stat-block .stat-desc { font-size: 0.76rem; color: var(--text-dim); margin-top: 0.5rem; line-height: 1.5; }
+        .stat-gold .stat-num { color: var(--accent-gold); }
+        .stat-gold::after { background: var(--accent-gold); }
+        .stat-rose .stat-num { color: var(--accent-rose); }
+        .stat-rose::after { background: var(--accent-rose); }
+        .stat-blue .stat-num { color: var(--accent-blue); }
+        .stat-blue::after { background: var(--accent-blue); }
+        .stat-teal .stat-num { color: var(--accent-teal); }
+        .stat-teal::after { background: var(--accent-teal); }
+        .stat-purple .stat-num { color: var(--accent-purple); }
+        .stat-purple::after { background: var(--accent-purple); }
+        /* ========== PROSE ========== */
+        .prose { max-width: 720px; margin: 2rem 0; }
+        .prose p { margin-bottom: 1.4rem; color: var(--text-primary); opacity: 0.9; }
+        .prose strong { color: var(--accent-gold); font-weight: 700; }
+        .pull-quote {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--accent-warm);
+            border-left: 4px solid var(--accent-gold);
+            background: rgba(184,134,11,0.04);
+            padding: 1.2rem 1.5rem;
+            margin: 2.5rem 0;
+            max-width: 620px;
+            line-height: 1.7;
+            border-radius: 0 10px 10px 0;
+        }
+        /* ========== TIMELINE ========== */
+        .timeline { position: relative; padding-left: 2.5rem; margin: 2rem 0; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-gold), var(--accent-rose), var(--border));
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.2rem;
+            padding-left: 1rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .timeline-item.visible { opacity: 1; transform: translateX(0); }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem; top: 0.5rem;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 3px solid var(--accent-gold);
+            transform: translateX(3px);
+        }
+        .timeline-item .year {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.15em;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+        .timeline-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+        .timeline-item p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+        /* ========== TABLE ========== */
+        .data-table-wrap {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-soft);
+        }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        .data-table thead th {
+            background: rgba(184,134,11,0.06);
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-gold);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        .data-table tbody td {
+            padding: 0.85rem 1.2rem;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-card);
+        }
+        .data-table tbody tr:hover td { background: rgba(184,134,11,0.03); }
+        .risk-badge {
+            display: inline-block;
+            padding: 0.15rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .risk-high { background: rgba(192,80,77,0.1); color: var(--accent-rose); }
+        .risk-medium { background: rgba(212,148,58,0.12); color: var(--accent-warm); }
+        .risk-low { background: rgba(58,158,126,0.1); color: var(--accent-teal); }
+        /* ========== INFO CARDS ========== */
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0; }
+        @media (max-width: 900px) { .info-grid { grid-template-columns: 1fr; } }
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem 1.6rem;
+            position: relative;
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+        }
+        .info-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+        .info-card.visible { opacity: 1; transform: translateY(0); }
+        .info-card .icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+        .info-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--accent-gold); }
+        .info-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+        /* ========== PROGRESS ========== */
+        .progress-bar-group { margin: 2rem 0; }
+        .progress-item { margin-bottom: 1.2rem; }
+        .progress-item .label-row { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.85rem; }
+        .progress-item .label-name { color: var(--text-primary); font-weight: 500; }
+        .progress-item .label-value { color: var(--accent-gold); font-weight: 700; }
+        .progress-track { height: 8px; background: var(--border-light); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 4px; width: 0; transition: width 1.2s ease; }
+        .progress-fill.gold { background: var(--gradient-warm); }
+        .progress-fill.cool { background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal)); }
+        /* ========== FOOTER ========== */
+        .footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+            background: var(--bg-section);
+        }
+        .footer p { font-size: 0.8rem; color: var(--text-dim); line-height: 1.9; }
+        .footer a { color: var(--accent-gold); text-decoration: none; }
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { opacity: 0; transform: translateY(25px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        /* ========== CITATION BADGE ========== */
+        .cite {
+            font-size: 0.65rem;
+            vertical-align: super;
+            color: var(--accent-blue);
+            font-weight: 600;
+            cursor: help;
+        }
+        @media (max-width: 600px) {
+            .stat-row { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .hero-stat-strip { gap: 1.5rem; }
+            .hero-stat:not(:last-child)::after { display: none; }
+            .section { padding: 3rem 1.2rem; }
+            .top-bar .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Fixed Nav -->
+<nav class="top-bar" id="topBar">
+    <span class="logo">数据新闻 · AD REPORT 2016—2026</span>
+    <ul class="nav-links">
+        <li><a href="#s1">全景扫描</a></li>
+        <li><a href="#s2">中国深度</a></li>
+        <li><a href="#s3">全球图景</a></li>
+        <li><a href="#s4">风险图谱</a></li>
+        <li><a href="#s5">诊断革命</a></li>
+        <li><a href="#s6">治疗破冰</a></li>
+        <li><a href="#s7">肠道脑轴</a></li>
+        <li><a href="#s8">社会关怀</a></li>
+        <li><a href="#s9">未来展望</a></li>
+    </ul>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+    <div class="hero-bg-numbers">
+        <span>1699万</span>
+        <span>29.8%</span>
+        <span>13.2万</span>
+        <span>5700万</span>
+    </div>
+    <div class="hero-content">
+        <div class="hero-label">数据新闻 · 2016—2026年阿尔茨海默病专题</div>
+        <h1>被遗忘的<em>千万记忆</em><br>中国阿尔茨海默病十年数据全景</h1>
+        <p class="hero-subtitle">
+            从1990年到2021年，中国阿尔茨海默病患病率激增249%，死亡率飙升239%<span class="cite" title="中国阿尔茨海默病报告2025">[15]</span>。每84个中国人中，就有1位患者<span class="cite" title="GBD 2021数据">[4]</span>。我们用数据丈量这场无声的流行病。
+        </p>
+        <div class="hero-stat-strip">
+            <div class="hero-stat">
+                <span class="num" id="c1">0</span>
+                <span class="label">中国ADRD患者（万人）</span>
+            </div>
+            <div class="hero-stat">
+                <span class="num" id="c2">0</span>
+                <span class="label">占全球患者比例</span>
+            </div>
+            <div class="hero-stat">
+                <span class="num" id="c3">0</span>
+                <span class="label">未诊断率（%）</span>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-hint"><span>向下滚动</span></div>
+</section>
+
+<!-- ==================== SECTION 1: 全景扫描 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s1">
+    <div class="section-tag">01 · 全景扫描</div>
+    <h2>一场<em>沉默的流行病</em>正在蔓延</h2>
+    <p class="section-lead">
+        阿尔茨海默病（AD）是最常见的痴呆症类型，约占所有痴呆病例的60%—70%<span class="cite">[1][4]</span>。2021年全球痴呆患者约5700万，预计2050年将飙升至1.5亿<span class="cite">[4][12]</span>。
+    </p>
+
+    <div class="stat-row">
+        <div class="stat-block stat-gold">
+            <div class="stat-num">1699万</div>
+            <div class="stat-unit">2021年中国ADRD患者总数</div>
+            <div class="stat-desc">较1990年患病率增长249%，发病率增长242%<span class="cite">[15]</span></div>
+        </div>
+        <div class="stat-block stat-rose">
+            <div class="stat-num">29.8%</div>
+            <div class="stat-unit">占全球患者比例</div>
+            <div class="stat-desc">全球每四位患者中，就有一位在中国<span class="cite">[15]</span></div>
+        </div>
+        <div class="stat-block stat-blue">
+            <div class="stat-num">239%</div>
+            <div class="stat-unit">粗死亡率增幅</div>
+            <div class="stat-desc">1990—2021年，从10.2/10万飙升至34.6/10万<span class="cite">[14]</span></div>
+        </div>
+        <div class="stat-block stat-teal">
+            <div class="stat-num">85.8%</div>
+            <div class="stat-unit">中国未诊断率</div>
+            <div class="stat-desc">城市77.5%，农村高达93.5%<span class="cite">[14]</span></div>
+        </div>
+    </div>
+
+    <div class="prose fade-in">
+        <p>
+            根据《中国阿尔茨海默病报告2025》，2021年中国ADRD患病人数达1699万，占全球29.8%<span class="cite">[15]</span>。从1990年到2021年，患病率、发病率和死亡率分别增长了249%、242%和239%<span class="cite">[15]</span>。这一增速远超多数慢性病的增长幅度。
+        </p>
+        <p>
+            更令人警觉的是，据2023年生物标志物数据估算，全球有3200万AD痴呆患者，6900万轻度认知障碍（MCI）患者，合计约1.01亿人存在认知障碍；约3.15亿认知正常人群已出现异常AD生物标志物<span class="cite">[4]</span>。这意味着，大量人群在症状出现前10—20年，大脑已在悄然发生病理改变<span class="cite">[12][13]</span>。
+        </p>
+        <p>
+            分解分析显示，中国ADRD死亡人数增加的主要驱动因素是流行病学变化（贡献45.6%），超过了人口老龄化（贡献218.8%）和人口增长的影响<span class="cite">[4][14]</span>。中国患病率年均增速达5.995%，是全球平均水平（0.617%）的近10倍<span class="cite">[4][14]</span>。
+        </p>
+    </div>
+
+    <div class="pull-quote fade-in">
+        "阿尔茨海默症就像是在公园散步。只是患上阿尔茨海默症后，我的公园总是在变。" —— 英国作家特里·普拉切特
+    </div>
+</section>
+
+<!-- ==================== SECTION 2: 中国深度 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s2">
+    <div class="section-tag">02 · 中国深度</div>
+    <h2>中国：全球<em>最大</em>的AD疾病负担国</h2>
+    <p class="section-lead">
+        中国已成为G20国家中阿尔茨海默病负担最重的国家<span class="cite">[4]</span>，痴呆症患者已达5685万，较1990年增长161%<span class="cite">[4]</span>。
+    </p>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>中国ADRD患病人数增长趋势</h3>
+            <p class="chart-subtitle">1990—2050年，单位：万人<span class="cite">[4][15]</span></p>
+            <div class="chart-wrapper"><canvas id="ch1"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>中国ADRD年龄分布患病率</h3>
+            <p class="chart-subtitle">各年龄组患病率（每10万人），2021年<span class="cite">[4][15]</span></p>
+            <div class="chart-wrapper"><canvas id="ch2"></canvas></div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>性别差异：女性负担远超男性</h3>
+            <p class="chart-subtitle">2021年关键指标对比<span class="cite">[14][15]</span></p>
+            <div class="chart-wrapper"><canvas id="ch3"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>城乡差异显著</h3>
+            <p class="chart-subtitle">农村 vs 城市患病率<span class="cite">[4][14]</span></p>
+            <div class="chart-wrapper"><canvas id="ch4"></canvas></div>
+        </div>
+    </div>
+
+    <div class="prose fade-in">
+        <p>
+            <strong>性别差异尤为突出</strong>：女性患病率为1558.9/10万，是男性（846.3/10万）的1.8倍；女性死亡率为47.4/10万，是男性的2.1倍<span class="cite">[14][15]</span>。在80岁以上人群中，女性患病率高达25527.2/10万，意味着<strong>每4名女性就有1人患病</strong>，每6名男性就有1人患病<span class="cite">[15]</span>。
+        </p>
+        <p>
+            <strong>城乡鸿沟</strong>同样触目惊心：农村痴呆症患病率为6.05%，城市为4.40%；农村AD患病率为4.25%，城市为2.44%<span class="cite">[4]</span>。农村未诊断率高达93.5%<span class="cite">[14]</span>。这主要归因于农村地区较低的教育水平和医疗资源不足。
+        </p>
+        <p>
+            <strong>区域分布</strong>方面，高患病率地区包括上海、四川、辽宁、江苏、重庆；经年龄结构调整后，河南、河北、吉林、云南、福建等地仍处高风险水平<span class="cite">[15]</span>。北方发病率高于南方<span class="cite">[4]</span>。
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SECTION 3: 全球图景 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s3">
+    <div class="section-tag">03 · 全球图景</div>
+    <h2>每3秒，世界多一位<em>遗忘者</em></h2>
+    <p class="section-lead">
+        隔每3秒就新增一名痴呆患者<span class="cite">[4]</span>。2021年全球新发病例达983.7万例，较1990年增长141.25%<span class="cite">[4][7]</span>。
+    </p>
+
+    <div class="chart-grid">
+        <div class="chart-card wide">
+            <h3>全球ADRD疾病负担分布</h3>
+            <p class="chart-subtitle">中国占全球近三成疾病负担<span class="cite">[4][15]</span></p>
+            <div class="chart-wrapper"><canvas id="ch5"></canvas></div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>全球ADRD患者数预测</h3>
+            <p class="chart-subtitle">2021年至2050年增长趋势（万人）<span class="cite">[4][5]</span></p>
+            <div class="chart-wrapper"><canvas id="ch6"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>中国 vs 全球年龄标准化率对比</h3>
+            <p class="chart-subtitle">每10万人<span class="cite">[4][15]</span></p>
+            <div class="chart-wrapper"><canvas id="ch7"></canvas></div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card wide">
+            <h3>全球AD药物与诊断市场规模预测</h3>
+            <p class="chart-subtitle">单位：亿美元<span class="cite">[5][6]</span></p>
+            <div class="chart-wrapper"><canvas id="chMarket"></canvas></div>
+        </div>
+    </div>
+
+    <div class="prose fade-in">
+        <p>
+            阿尔茨海默病每年给全球经济造成的损失高达<strong>1.3万亿美元</strong>，预计2030年将超过2.8万亿美元<span class="cite">[1]</span>。在中国，每位AD患者年度社会经济成本约13.2万元<span class="cite">[15]</span>。全球AD治疗市场规模2023年约70亿美元，预计2030年突破200亿美元<span class="cite">[5]</span>。2024年全球AD诊断市场规模约83.3亿美元，预计2030年达155.7亿美元<span class="cite">[6]</span>。
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SECTION 4: 风险图谱 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s4">
+    <div class="section-tag">04 · 风险图谱</div>
+    <h2>14项<em>可改变</em>的风险因素</h2>
+    <p class="section-lead">
+        最新研究确认14项可改变风险因素，可能占所有痴呆病例的45%<span class="cite">[4]</span>。中国风险因素谱呈现独特特征。
+    </p>
+
+    <div class="chart-grid">
+        <div class="chart-card wide">
+            <h3>中国ADRD主要可改变风险因素</h3>
+            <p class="chart-subtitle">占DALYs比例，高空腹血糖为中国首要风险因素<span class="cite">[4]</span></p>
+            <div class="progress-bar-group" id="riskBars"></div>
+        </div>
+    </div>
+
+    <div class="data-table-wrap fade-in">
+        <table class="data-table">
+            <thead>
+                <tr><th>风险因素</th><th>中国排名</th><th>DALY占比</th><th>可控性</th><th>关键发现</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>高空腹血糖</strong></td><td>第1</td><td>10.5%</td>
+                    <td><span class="risk-badge risk-medium">中</span></td>
+                    <td>中国AD首要风险因素，与糖尿病流行密切相关<span class="cite">[4]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>吸烟</strong></td><td>第2</td><td>8.0%</td>
+                    <td><span class="risk-badge risk-high">高</span></td>
+                    <td>可完全避免<span class="cite">[4]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>高BMI/肥胖</strong></td><td>第3</td><td>~5.2%</td>
+                    <td><span class="risk-badge risk-medium">中</span></td>
+                    <td>1977年后出生群体因代谢综合征高发，风险上升<span class="cite">[4][7]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>教育水平低</strong></td><td>第4</td><td>~4.8%</td>
+                    <td><span class="risk-badge risk-medium">中</span></td>
+                    <td>农村地区AD患病率高的主要归因<span class="cite">[4]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>听力损失</strong></td><td>第5</td><td>~4.3%</td>
+                    <td><span class="risk-badge risk-high">高</span></td>
+                    <td>可通过助听器干预<span class="cite">[4]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>高血压</strong></td><td>—</td><td>—</td>
+                    <td><span class="risk-badge risk-high">高</span></td>
+                    <td>血管性痴呆的重要风险因素；中国人均食盐10.5g/日，远超推荐的5g<span class="cite">[3][4]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>抑郁/社交孤立</strong></td><td>—</td><td>~3.1%</td>
+                    <td><span class="risk-badge risk-medium">中</span></td>
+                    <td>社交活跃的老年人认知衰退速度明显更慢<span class="cite">[3][4]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>缺乏运动</strong></td><td>—</td><td>~2.8%</td>
+                    <td><span class="risk-badge risk-high">高</span></td>
+                    <td>每周至少150分钟中等强度运动被认为有益<span class="cite">[4][16]</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="prose fade-in">
+        <p>
+            研究还发现，单纯疱疹病毒1型感染使AD风险增加80%<span class="cite">[4]</span>；ADHD患者大脑铁含量和神经丝蛋白含量较高，为痴呆标志物<span class="cite">[4]</span>；更年期雌激素水平下降可能影响大脑代谢<span class="cite">[4]</span>。此外，长期大量饮浓茶（每天超过13杯）与AD风险升高相关，但适量饮茶（每天3-5杯）反而有保护作用<span class="cite">[3]</span>。
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SECTION 5: 诊断革命 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s5">
+    <div class="section-tag">05 · 诊断革命</div>
+    <h2>从脑脊液到<em>一滴血</em>，诊断进入新纪元</h2>
+    <p class="section-lead">
+        2025年FDA批准首个AD血液检测<span class="cite">[6][9]</span>；2026年《JAMA Neurology》发表血液五期分期系统<span class="cite">[11]</span>——AD诊疗正从"治已病"走向"防未病"<span class="cite">[13]</span>。
+    </p>
+
+    <div class="chart-grid">
+        <div class="chart-card wide">
+            <h3>AD诊断技术演进与准确度对比</h3>
+            <p class="chart-subtitle">从侵入性检查到便捷筛查<span class="cite">[9][13][15]</span></p>
+            <div class="chart-wrapper"><canvas id="chDiag"></canvas></div>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <span class="icon">🩸</span>
+            <h4>p-Tau217：诊断"明星"</h4>
+            <p>敏感性88.1%，特异性88.7%，AUROC 91.1%<span class="cite">[9]</span>。2025年5月，Fujirebio的pTau217/Aβ42血浆检测系统获FDA批准，成为首个获批的AD血液检测产品<span class="cite">[9]</span>。可提前14年捕捉信号变化<span class="cite">[13]</span>。</p>
+        </div>
+        <div class="info-card">
+            <span class="icon">🧬</span>
+            <h4>双标志物血液分期</h4>
+            <p>2026年，《JAMA Neurology》发表%p-tau217+eMTBR-tau243联合检测，将AD血液分期为0-4期<span class="cite">[11]</span>。阶段3识别率从9.4%大幅提升至44.0%，为精准锁定最佳用药窗口提供了可能<span class="cite">[11]</span>。</p>
+        </div>
+        <div class="info-card">
+            <span class="icon">🤖</span>
+            <h4>AI + 数字化筛查</h4>
+            <p>广医二院BrainCom"忆脑康"系统：手机扫码2分钟完成初筛<span class="cite">[20][22]</span>。《Nature Medicine》2025年发表BioCog数字认知测试+BBM联合诊断，准确率85%<span class="cite">[13]</span>。</p>
+        </div>
+    </div>
+
+    <div class="prose fade-in">
+        <p>
+            传统诊断方法面临"两难困境"：PET扫描准确但费用高昂且设备稀缺<span class="cite">[12][13]</span>，脑脊液检测有创性高。中国AD诊断市场2020年已达217.5亿元<span class="cite">[13]</span>。2025年AAIC指南首次明确建议在AD诊疗全流程中使用血液生物标志物检测<span class="cite">[9][13]</span>，标志着AD诊疗正式进入"液体活检"时代<span class="cite">[9]</span>。
+        </p>
+        <p>
+            哈佛大学2026年发表于《Nature Communications》的长达13.8年前瞻性研究证实：血浆%p-tau217能在PET扫描尚无法检测异常的<strong>超早期阶段</strong>，提前数年精准预判AD病理进展——基线%p-tau217每升高1%，进展为Aβ阳性的风险升高40%<span class="cite">[12]</span>。这一发现彻底改写了我们对AD早期病理进程的认知<span class="cite">[12]</span>。
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SECTION 6: 治疗破冰 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s6">
+    <div class="section-tag">06 · 治疗破冰</div>
+    <h2>疾病修饰疗法<em>破冰</em>，中国数据亮眼</h2>
+    <p class="section-lead">
+        2024年两款抗Aβ单抗相继在中国获批上市<span class="cite">[15][20]</span>，标志着AD治疗正式进入疾病修饰时代。中国真实世界数据安全性和有效性令人振奋。
+    </p>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="year">2023年7月</div>
+            <h4>Lecanemab获FDA完全批准</h4>
+            <p>III期临床显示治疗18个月后认知下降减缓27%<span class="cite">[8]</span>。</p>
+        </div>
+        <div class="timeline-item">
+            <div class="year">2024年1月</div>
+            <h4>仑卡奈单抗（Lecanemab）中国获批</h4>
+            <p>已有约2000名中国患者接受治疗<span class="cite">[15]</span>。北京协和医院真实世界研究：24.1%患者Aβ-PET转阴<span class="cite">[18]</span>。</p>
+        </div>
+        <div class="timeline-item">
+            <div class="year">2024年12月</div>
+            <h4>多奈单抗（Donanemab）中国获批</h4>
+            <p>减缓认知衰退35-36%，近半数早期患者病情无进展<span class="cite">[8][15]</span>。</p>
+        </div>
+        <div class="timeline-item">
+            <div class="year">2025年</div>
+            <h4>SAIL研究 & SHR-1707 & 数字疗法</h4>
+            <p>广医二院SAIL研究：21家中心、29.2%患者Aβ-PET转阴，ARIA仅9.2%（国际20-40%）<span class="cite">[20]</span>。国产SHR-1707进入II期<span class="cite">[15]</span>。BrainCom"忆脑康"AI早筛系统上线<span class="cite">[20]</span>。</p>
+        </div>
+        <div class="timeline-item">
+            <div class="year">2026年</div>
+            <h4>仑卡奈单抗4年数据发布</h4>
+            <p>认知下降减缓1.75分（CDR-SB），低tau人群69%无进展、56%改善<span class="cite">[19]</span>。ARIA无累积风险<span class="cite">[19]</span>。日本8000例真实世界：ARIA-E仅1.95%（国际12.6%）<span class="cite">[21]</span>。</p>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>AD治疗药物研发现状</h3>
+            <p class="chart-subtitle">2025年AD药物研发管线<span class="cite">[5][15]</span></p>
+            <div class="chart-wrapper"><canvas id="chPipe"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>仑卡奈单抗：中国 vs 国际安全性对比</h3>
+            <p class="chart-subtitle">ARIA发生率<span class="cite">[18][20][21]</span></p>
+            <div class="chart-wrapper"><canvas id="chSafety"></canvas></div>
+        </div>
+    </div>
+
+    <div class="prose fade-in">
+        <p>
+            <strong>中国真实世界数据令人振奋</strong>：北京协和医院报告，仑卡奈单抗治疗半年后，24.1%患者Aβ-PET转阴，仅6.1%出现轻微影像学异常（国际同类12.6%—20%）<span class="cite">[18]</span>。广医二院SAIL研究覆盖21家中心，ARIA发生率仅9.2%，远低于国际报道的20-40%<span class="cite">[20]</span>。日本8000例真实世界数据同样证实安全性优于临床试验<span class="cite">[21]</span>。
+        </p>
+        <p>
+            <strong>关键发现：越早治疗效果越好</strong>。4年随访显示，在低tau人群中，69%患者认知功能无进展，56%优于基线<span class="cite">[19]</span>。ARIA主要集中在治疗前6个月，后期无累积趋势<span class="cite">[19]</span>。这证实了"刚开始走下坡路的人，拉一把最有效"<span class="cite">[19]</span>。
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SECTION 7: 肠道脑轴 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s7">
+    <div class="section-tag">07 · 肠道-脑轴</div>
+    <h2>肠道：观察大脑健康的<em>早期窗口</em></h2>
+    <p class="section-lead">
+        2026年世界肠道健康日聚焦肠道与大脑的对话——便秘、排尿障碍、疲劳等胃肠症状最早可在AD确诊前十年悄然出现<span class="cite">[1]</span>。
+    </p>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <span class="icon">🦠</span>
+            <h4>菌-肠-脑轴</h4>
+            <p>肠道微生物可从神经、免疫、内分泌、代谢4方面与大脑"沟通"<span class="cite">[1]</span>。荟萃分析表明补充益生菌可显著改善AD患者认知功能<span class="cite">[1]</span>。暨南大学团队发现ULK1蛋白下降导致大脑"垃圾清理系统"失灵，是AD发生的关键机制<span class="cite">[17]</span>。</p>
+        </div>
+        <div class="info-card">
+            <span class="icon">🥗</span>
+            <h4>MIND饮食干预</h4>
+            <p>地中海饮食与MIND饮食有利于降低AD风险<span class="cite">[1]</span>。建议膳食纤维每日25-30g，全谷物50-150g，蔬菜300-500g<span class="cite">[1]</span>。高依从MIND饮食可将AD风险降低约53%<span class="cite">[16]</span>。</p>
+        </div>
+        <div class="info-card">
+            <span class="icon">⚠️</span>
+            <h4>需警惕的误区</h4>
+            <p>益生菌是辅助手段，不是AD处方药；肠道菌群移植（FMT）对AD无适应证，切勿自行尝试<span class="cite">[1]</span>。慢性便秘和腹泻宜及时就医，不宜一味自行通便<span class="cite">[1]</span>。我国成人慢性便秘患病率4-10%，70岁以上达23%，80岁以上达38%<span class="cite">[1]</span>。</p>
+        </div>
+    </div>
+
+    <div class="prose fade-in">
+        <p>
+            肠道疾病与认知障碍的人口画像高度重叠<span class="cite">[1]</span>。2025年，随机对照试验发现轻度认知障碍患者每日补充短双歧杆菌MCC1274菌株（共24周），部分认知域得到改善，AD相关脑区萎缩进展受到抑制<span class="cite">[1]</span>。肠道与大脑之间的对话跨越数十年默默进行，读懂这一通信机制，可以从今天的均衡饮食和规律作息开始<span class="cite">[1]</span>。
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SECTION 8: 社会关怀 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s8">
+    <div class="section-tag">08 · 社会关怀</div>
+    <h2>那些<em>擦不掉</em>的记忆</h2>
+    <p class="section-lead">
+        AD患者会经历两次死亡：一次精神上的，一次肉体上的<span class="cite">[14]</span>。70-80%的中国AD患者未接受治疗<span class="cite">[4]</span>。
+    </p>
+
+    <div class="stat-row">
+        <div class="stat-block stat-gold">
+            <div class="stat-num">13.2万</div>
+            <div class="stat-unit">元/年/人</div>
+            <div class="stat-desc">中国AD患者人均年花费<span class="cite">[15]</span></div>
+        </div>
+        <div class="stat-block stat-rose">
+            <div class="stat-num">70-80%</div>
+            <div class="stat-unit">未接受治疗</div>
+            <div class="stat-desc">主要因经济困难和疾病认知不足<span class="cite">[4]</span></div>
+        </div>
+        <div class="stat-block stat-blue">
+            <div class="stat-num">273家</div>
+            <div class="stat-unit">全国记忆门诊</div>
+            <div class="stat-desc">截至2022年底，面对1699万患者杯水车薪<span class="cite">[14][15]</span></div>
+        </div>
+        <div class="stat-block stat-teal">
+            <div class="stat-num">17%</div>
+            <div class="stat-unit">早期诊断率</div>
+            <div class="stat-desc">接受规范治疗者不足30%<span class="cite">[2]</span></div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>中国AD公共卫生体系建设进展</h3>
+            <p class="chart-subtitle">2019—2026年关键里程碑<span class="cite">[14][15][20]</span></p>
+            <div class="chart-wrapper"><canvas id="chPolicy"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>患者经济负担构成</h3>
+            <p class="chart-subtitle">中国AD患者年均费用构成<span class="cite">[15]</span></p>
+            <div class="chart-wrapper"><canvas id="chCost"></canvas></div>
+        </div>
+    </div>
+
+    <div class="prose fade-in">
+        <p>
+            "一人失智，全家失衡"不是口号，而是现实<span class="cite">[14]</span>。专业照护人员极度短缺，长期护理保险覆盖有限。截至2021年，养老机构中设置痴呆照护专区的比例不足两成<span class="cite">[14]</span>。
+        </p>
+        <p>
+            值得欣慰的是，中国正在构建认知障碍三级防控体系<span class="cite">[20]</span>。上海"豫园模式"探索在社区卫生中心使用仑卡奈单抗<span class="cite">[15]</span>；广医二院BrainCom"忆脑康"系统已在河北和广东试点部署<span class="cite">[20]</span>；国家"健康中国2030"提出"三个80%"目标：80%知晓率、80%筛查率、80%干预指导率<span class="cite">[20]</span>。
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SECTION 9: 未来展望 ==================== -->
+<div class="section-divider"><hr></div>
+<section class="section" id="s9">
+    <div class="section-tag">09 · 未来展望</div>
+    <h2>阿尔茨海默病<em>即将被治愈</em>吗？</h2>
+    <p class="section-lead">
+        从TREM2激动剂到AI诊断，从血液分期到社区治疗——人类正以前所未有的速度接近答案<span class="cite">[15][17]</span>。
+    </p>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <span class="icon">💊</span>
+            <h4>140+种在研药物</h4>
+            <p>抗Tau疗法、小分子PDE5抑制剂AR1001、SHR-1707等多条路线并进<span class="cite">[5][15]</span>。暨南大学发现ULK1可作为新靶点，已从岭南中草药中筛选出候选药物<span class="cite">[17]</span>。</p>
+        </div>
+        <div class="info-card">
+            <span class="icon">📱</span>
+            <h4>5分钟AI早筛</h4>
+            <p>AI语音识别+数字画钟+血液标志物，未来可能在5分钟内完成社区AD筛查<span class="cite">[15][20]</span>。眼动追踪、面部微表情识别、步态分析等多模态技术正在研发中<span class="cite">[20]</span>。</p>
+        </div>
+        <div class="info-card">
+            <span class="icon">🌏</span>
+            <h4>预防干预的巨大潜力</h4>
+            <p>若从2020年开始使发病率每10年下降10%，到2050年可减少1196万病例，节省6390.4亿美元<span class="cite">[4]</span>。有效干预可使60-70%的风险因素被控制<span class="cite">[14]</span>。</p>
+        </div>
+    </div>
+
+    <div class="pull-quote fade-in">
+        "最重要的研究结论，是传递出充满希望的信号。阿尔茨海默病带来的损害，或许并非不可逆转。" —— Andrew A. Pieper<span class="cite">[4]</span>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+    <p>
+        <strong>数据来源（2016—2026年）：</strong><br>
+        《中国阿尔茨海默病报告2025》<span class="cite">[15]</span> · GBD 2021全球疾病负担研究<span class="cite">[4][7]</span> ·
+        《Nature Communications》2026<span class="cite">[12]</span> · 《JAMA Neurology》2026<span class="cite">[11]</span> ·
+        《Nature Medicine》2025<span class="cite">[13]</span> · 《Nature Aging》2022<span class="cite">[17]</span> ·
+        北京协和医院真实世界研究<span class="cite">[18]</span> · 广医二院SAIL研究<span class="cite">[20]</span> ·
+        日本卫材4年随访数据<span class="cite">[19]</span> · 日本真实世界8000例数据<span class="cite">[21]</span> ·
+        CNBC<span class="cite">[6]</span> · 世界经济论坛<span class="cite">[5]</span> ·
+        2026世界肠道健康日专题<span class="cite">[1]</span> · ADDF DxA项目<span class="cite">[10]</span> 等。<br><br>
+        本数据新闻仅供学术研究与信息传播之用，不构成任何医疗、诊断或用药建议。<br>
+        制作时间：2026年6月 · 小组数据新闻项目
+    </p>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// Counter animation
+function animNum(el, target, suffix='', dur=2000) {
+    const s = performance.now();
+    function up(now) {
+        const p = Math.min((now - s) / dur, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * e).toFixed(target % 1 !== 0 ? 1 : 0) + suffix;
+        if (p < 1) requestAnimationFrame(up);
+    }
+    requestAnimationFrame(up);
+}
+const hObs = new IntersectionObserver(es => {
+    es.forEach(e => {
+        if (e.isIntersecting) {
+            animNum(document.getElementById('c1'), 1699, '万');
+            animNum(document.getElementById('c2'), 29.8, '%');
+            animNum(document.getElementById('c3'), 85.8, '%');
+            hObs.disconnect();
+        }
+    });
+}, { threshold: 0.3 });
+hObs.observe(document.querySelector('.hero'));
+
+// Scroll animations
+const aObs = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.chart-card,.stat-block,.fade-in,.timeline-item,.info-card').forEach(el => aObs.observe(el));
+
+// Top bar
+window.addEventListener('scroll', () => {
+    document.getElementById('topBar').classList.toggle('show', window.scrollY > 600);
+});
+
+// Chart defaults
+Chart.defaults.color = '#7a7265';
+Chart.defaults.borderColor = '#e6ddd0';
+Chart.defaults.font.family = "'Noto Serif SC', serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 14;
+const g='#b8860b',w='#d4943a',r='#c0504d',b='#4a7fb5',t='#3a9e7e',p='#7b68ae',d='#c8bfb0',lf='#f0ebe3';
+const tt={backgroundColor:'#fff',borderColor:'#e6ddd0',borderWidth:1,titleColor:'#2c2825',bodyColor:'#7a7265'};
+
+// CH1: China trend
+new Chart(document.getElementById('ch1'),{type:'line',data:{labels:['1990','2000','2010','2015','2021','2030E','2040E','2050E'],datasets:[{label:'患病人数（万人）',data:[490,780,1120,1350,1699,2200,3400,4898],borderColor:g,backgroundColor:'rgba(184,134,11,0.08)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#fff',pointBorderColor:g,pointBorderWidth:2,borderWidth:2.5}]},options:{responsive:true,maintainAspectRatio:true,aspectRatio:1.8,plugins:{legend:{display:false},tooltip:tt},scales:{y:{beginAtZero:true,grid:{color:lf},ticks:{callback:v=>v+'万'}},x:{grid:{display:false}}}}});
+
+// CH2: Age rate
+new Chart(document.getElementById('ch2'),{type:'bar',data:{labels:['60-64','65-69','70-74','75-79','80-84','85+'],datasets:[{label:'男性',data:[120,340,820,2500,8000,16518],backgroundColor:b,borderRadius:6},{label:'女性',data:[180,520,1280,4100,13000,25527],backgroundColor:r,borderRadius:6}]},options:{responsive:true,aspectRatio:1.8,plugins:{tooltip:{...tt,callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString()+'/10万'}}},scales:{y:{type:'logarithmic',grid:{color:lf},ticks:{callback:v=>{if([100,1000,10000,25000].includes(v))return v.toLocaleString();return'';}}},x:{grid:{display:false}}}}});
+
+// CH3: Gender
+new Chart(document.getElementById('ch3'),{type:'bar',data:{labels:['患病率(/10万)','发病率(/10万)','死亡率(/10万)'],datasets:[{label:'男性',data:[846.3,148.0,22.5],backgroundColor:b,borderRadius:6},{label:'女性',data:[1558.9,264.4,47.4],backgroundColor:r,borderRadius:6}]},options:{responsive:true,aspectRatio:1.8,plugins:{tooltip:tt},scales:{y:{beginAtZero:true,grid:{color:lf}},x:{grid:{display:false}}}}});
+
+// CH4: Urban Rural
+new Chart(document.getElementById('ch4'),{type:'bar',data:{labels:['痴呆症患病率','AD患病率'],datasets:[{label:'城市',data:[4.40,2.44],backgroundColor:b,borderRadius:6},{label:'农村',data:[6.05,4.25],backgroundColor:w,borderRadius:6}]},options:{indexAxis:'y',responsive:true,aspectRatio:1.8,plugins:{tooltip:{...tt,callbacks:{label:c=>c.dataset.label+': '+c.parsed.x+'%'}}},scales:{x:{beginAtZero:true,grid:{color:lf},ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}}});
+
+// CH5: Global share
+new Chart(document.getElementById('ch5'),{type:'bar',data:{labels:['患病人数','新发病例','死亡人数','DALY损失'],datasets:[{label:'中国占全球比例',data:[29.8,29.6,25.2,27.7],backgroundColor:[g,w,r,t],borderRadius:8,barThickness:52}]},options:{responsive:true,aspectRatio:2.5,plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:c=>c.parsed.y+'%'}}},scales:{y:{beginAtZero:true,max:35,grid:{color:lf},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}});
+
+// CH6: Global projection
+new Chart(document.getElementById('ch6'),{type:'line',data:{labels:['2021','2030','2040','2050'],datasets:[{label:'全球痴呆患者数（万人）',data:[5700,7800,11000,15200],borderColor:t,backgroundColor:'rgba(58,158,126,0.08)',fill:true,tension:0.3,pointRadius:5,pointBackgroundColor:'#fff',pointBorderColor:t,pointBorderWidth:2,borderWidth:2.5}]},options:{responsive:true,aspectRatio:1.8,plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:c=>c.parsed.y.toLocaleString()+'万人'}}},scales:{y:{beginAtZero:true,grid:{color:lf},ticks:{callback:v=>v.toLocaleString()+'万'}},x:{grid:{display:false}}}}});
+
+// CH7: Compare rate
+new Chart(document.getElementById('ch7'),{type:'bar',data:{labels:['患病率','发病率','死亡率'],datasets:[{label:'中国',data:[900.8,151.5,30.9],backgroundColor:g,borderRadius:6},{label:'全球平均',data:[696.0,119.7,25.2],backgroundColor:d,borderRadius:6}]},options:{responsive:true,aspectRatio:1.8,plugins:{tooltip:{...tt,callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'/10万'}}},scales:{y:{beginAtZero:true,grid:{color:lf}},x:{grid:{display:false}}}}});
+
+// CH Market
+new Chart(document.getElementById('chMarket'),{type:'bar',data:{labels:['2023','2025E','2030E'],datasets:[{label:'AD治疗市场',data:[70,100,200],backgroundColor:g,borderRadius:6},{label:'AD诊断市场',data:[75,83,155.7],backgroundColor:t,borderRadius:6}]},options:{responsive:true,aspectRatio:2.5,plugins:{tooltip:{...tt,callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'亿美元'}}},scales:{y:{beginAtZero:true,grid:{color:lf},ticks:{callback:v=>v+'亿$'}},x:{grid:{display:false}}}}});
+
+// CH Diagnosis
+new Chart(document.getElementById('chDiag'),{type:'bar',data:{labels:['MRI/CT\n结构影像','PET\n分子影像','脑脊液\n检测','血液\np-Tau217','血液\n双标志物','AI数字\n认知测试'],datasets:[{label:'诊断准确度',data:[70,90,92,88,91,85],backgroundColor:[b,t,g,w,r,p],borderRadius:6,barThickness:42}]},options:{responsive:true,aspectRatio:2.2,plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}},scales:{y:{beginAtZero:true,max:100,grid:{color:lf},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}});
+
+// CH Pipeline
+new Chart(document.getElementById('chPipe'),{type:'doughnut',data:{labels:['抗Aβ单抗','抗Tau疗法','小分子药物','神经调控','免疫调节','基因疗法','其他'],datasets:[{data:[28,18,22,10,12,4,6],backgroundColor:[g,r,b,t,w,p,d],borderColor:'#fff',borderWidth:3}]},options:{responsive:true,aspectRatio:1.6,plugins:{legend:{position:'right',labels:{padding:14}},tooltip:{...tt,callbacks:{label:c=>c.label+': '+c.parsed+'%'}}}}});
+
+// CH Safety
+new Chart(document.getElementById('chSafety'),{type:'bar',data:{labels:['ARIA-E\n(脑水肿)','ARIA-H\n(微出血)','输注反应'],datasets:[{label:'国际III期试验',data:[12.6,16.5,26.4],backgroundColor:d,borderRadius:6},{label:'中国真实世界',data:[2.1,3.8,6.1],backgroundColor:t,borderRadius:6},{label:'日本真实世界',data:[1.95,2.13,6.68],backgroundColor:g,borderRadius:6}]},options:{responsive:true,aspectRatio:1.8,plugins:{tooltip:{...tt,callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}},scales:{y:{beginAtZero:true,grid:{color:lf},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}});
+
+// CH Policy
+new Chart(document.getElementById('chPolicy'),{type:'bar',data:{labels:['2019\nGV-971获批','2022\n记忆门诊273家','2024\n国家行动计划','2024\nLecanemab获批','2025\nDonanemab获批','2025\nAI早筛上线','2026\n血液分期发布'],datasets:[{label:'里程碑进度',data:[100,100,100,100,100,100,100],backgroundColor:[g,w,b,g,t,p,r],borderRadius:6,barThickness:36}]},options:{responsive:true,aspectRatio:2.2,indexAxis:'y',plugins:{legend:{display:false},tooltip:{...tt}},scales:{x:{display:false},y:{grid:{display:false}}}}});
+
+// CH Cost
+new Chart(document.getElementById('chCost'),{type:'doughnut',data:{labels:['直接医疗费用\n(门诊+住院)','非直接医疗费用\n(家庭护理+意外)','其他社会成本'],datasets:[{data:[32.5,55,12.5],backgroundColor:[g,r,d],borderColor:'#fff',borderWidth:3}]},options:{responsive:true,aspectRatio:1.6,plugins:{legend:{position:'bottom',labels:{padding:14}},tooltip:{...tt,callbacks:{label:c=>c.label+': '+c.parsed+'%'}}}}});
+
+// Risk bars
+const risks=[
+    {n:'高空腹血糖',v:10.5,c:'gold'},{n:'吸烟',v:8.0,c:'gold'},{n:'高体重指数',v:5.2,c:'cool'},
+    {n:'教育水平低',v:4.8,c:'cool'},{n:'听力损失',v:4.3,c:'gold'},{n:'高血压',v:3.9,c:'cool'},
+    {n:'抑郁',v:3.1,c:'gold'},{n:'缺乏运动',v:2.8,c:'cool'},{n:'空气污染',v:2.1,c:'gold'},{n:'社交隔离',v:1.9,c:'cool'}
+];
+const rc=document.getElementById('riskBars');
+risks.forEach(r=>{
+    const d=document.createElement('div');
+    d.className='progress-item';
+    d.innerHTML=`<div class="label-row"><span class="label-name">${r.n}</span><span class="label-value">${r.v}%</span></div><div class="progress-track"><div class="progress-fill ${r.c}" data-width="${(r.v/12)*100}" style="width:0"></div></div>`;
+    rc.appendChild(d);
+});
+const bObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.progress-fill').forEach((f,i)=>{setTimeout(()=>{f.style.width=f.dataset.width+'%'},i*80)});bObs.unobserve(e.target)}})},{threshold:0.3});
+bObs.observe(rc);
+</script>
+</body>
+</html>
